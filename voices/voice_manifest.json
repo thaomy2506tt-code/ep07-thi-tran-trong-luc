@@ -1,0 +1,269 @@
+{
+  "totalSec": 81.108,
+  "lines": [
+    {
+      "id": "L01",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Ở thị trấn Mây Mở, trẻ lên năm thường thức tỉnh một năng lực đặc biệt.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L01.wav",
+      "speechSec": 3.147,
+      "slotSec": 3.247,
+      "startSec": 0.0,
+      "endSec": 3.247
+    },
+    {
+      "id": "L02",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Phi thuyền xanh của con đâu rồi? Ai giấu mất nó vậy?",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L02.wav",
+      "speechSec": 3.092,
+      "slotSec": 3.192,
+      "startSec": 3.247,
+      "endSec": 6.439
+    },
+    {
+      "id": "L03",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Bo vừa tròn năm tuổi, và cơn giận làm cả quảng trường rung lên.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L03.wav",
+      "speechSec": 3.059,
+      "slotSec": 3.159,
+      "startSec": 6.439,
+      "endSec": 9.598
+    },
+    {
+      "id": "L04",
+      "spk": "bo",
+      "pad": 0.12,
+      "text": "Trả đồ chơi đây! Hừ! Sao chân con dính lên trời rồi?",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L04.wav",
+      "speechSec": 4.183,
+      "slotSec": 4.303,
+      "startSec": 9.598,
+      "endSec": 13.901
+    },
+    {
+      "id": "L05",
+      "spk": "baker",
+      "pad": 0.1,
+      "text": "Cứu cái bánh! Nó đang bay khỏi cuộc thi làm bánh!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L05.wav",
+      "speechSec": 3.165,
+      "slotSec": 3.265,
+      "startSec": 13.901,
+      "endSec": 17.166
+    },
+    {
+      "id": "L06",
+      "spk": "mailman",
+      "pad": 0.12,
+      "text": "Thư khẩn đây! Tôi giao thư tận mái nhà luôn nhé!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L06.wav",
+      "speechSec": 3.186,
+      "slotSec": 3.306,
+      "startSec": 17.166,
+      "endSec": 20.472
+    },
+    {
+      "id": "L07",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Trọng lực bật tắt liên hồi; đàn vịt lạch bạch ngang trời.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L07.wav",
+      "speechSec": 2.586,
+      "slotSec": 2.686,
+      "startSec": 20.472,
+      "endSec": 23.158
+    },
+    {
+      "id": "L08",
+      "spk": "mayor",
+      "pad": 0.1,
+      "text": "Ai đội cái chậu lên đầu tôi? À, đó là mũ bảo hộ!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L08.wav",
+      "speechSec": 3.967,
+      "slotSec": 4.067,
+      "startSec": 23.158,
+      "endSec": 27.225
+    },
+    {
+      "id": "L09",
+      "spk": "nhi",
+      "pad": 0.1,
+      "text": "Bo, đừng vùng vẫy! Càng tức, mọi thứ càng bay cao!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L09.wav",
+      "speechSec": 4.012,
+      "slotSec": 4.112,
+      "startSec": 27.225,
+      "endSec": 31.337
+    },
+    {
+      "id": "L10",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Nhưng con tìm mãi không thấy phi thuyền của con!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L10.wav",
+      "speechSec": 2.032,
+      "slotSec": 2.132,
+      "startSec": 31.337,
+      "endSec": 33.469
+    },
+    {
+      "id": "L11",
+      "spk": "nhi",
+      "pad": 0.1,
+      "text": "Tớ bò theo dây đèn tới đây nè. Mình cùng tìm nhé!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L11.wav",
+      "speechSec": 3.56,
+      "slotSec": 3.66,
+      "startSec": 33.469,
+      "endSec": 37.129
+    },
+    {
+      "id": "L12",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Nhi bò qua bảng hiệu như sàn nhà, né một chiếc bánh vòng bay.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L12.wav",
+      "speechSec": 2.917,
+      "slotSec": 3.017,
+      "startSec": 37.129,
+      "endSec": 40.146
+    },
+    {
+      "id": "L13",
+      "spk": "nhi",
+      "pad": 0.1,
+      "text": "Hít vào như ngửi bánh. Thở ra như thổi nến sinh nhật.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L13.wav",
+      "speechSec": 3.469,
+      "slotSec": 3.569,
+      "startSec": 40.146,
+      "endSec": 43.715
+    },
+    {
+      "id": "L14",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Hít bánh, thổi nến... ơ, con hết muốn hét rồi!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L14.wav",
+      "speechSec": 2.68,
+      "slotSec": 2.78,
+      "startSec": 43.715,
+      "endSec": 46.495
+    },
+    {
+      "id": "L15",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Thị trấn chậm lại; hai bạn nhìn thấy chiếc phi thuyền trên tháp chuông.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L15.wav",
+      "speechSec": 2.877,
+      "slotSec": 2.977,
+      "startSec": 46.495,
+      "endSec": 49.472
+    },
+    {
+      "id": "L16",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Nó mắc trên kia! Con sẽ đưa từng thứ xuống thật nhẹ.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L16.wav",
+      "speechSec": 3.439,
+      "slotSec": 3.539,
+      "startSec": 49.472,
+      "endSec": 53.011
+    },
+    {
+      "id": "L17",
+      "spk": "nhi",
+      "pad": 0.1,
+      "text": "Đầu tiên là quảng trường. Rồi xe, vịt, bánh và bác đưa thư!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L17.wav",
+      "speechSec": 4.463,
+      "slotSec": 4.563,
+      "startSec": 53.011,
+      "endSec": 57.574
+    },
+    {
+      "id": "L18",
+      "spk": "mailman",
+      "pad": 0.1,
+      "text": "Tôi ổn! Chỉ cần ai nhận giúp lá thư này trên mái thôi!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L18.wav",
+      "speechSec": 3.537,
+      "slotSec": 3.637,
+      "startSec": 57.574,
+      "endSec": 61.211
+    },
+    {
+      "id": "L19",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Xuống từ từ nào... bánh xuống trước, bác đưa thư kế tiếp!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L19.wav",
+      "speechSec": 2.562,
+      "slotSec": 2.662,
+      "startSec": 61.211,
+      "endSec": 63.873
+    },
+    {
+      "id": "L20",
+      "spk": "baker",
+      "pad": 0.1,
+      "text": "Bánh nguyên vẹn! Chỉ có thị trưởng hơi phủ kem thôi!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L20.wav",
+      "speechSec": 3.339,
+      "slotSec": 3.439,
+      "startSec": 63.873,
+      "endSec": 67.312
+    },
+    {
+      "id": "L21",
+      "spk": "narrator",
+      "pad": 0.1,
+      "text": "Bo bình tĩnh kéo phi thuyền khỏi tháp và hạ mọi thứ về đúng chỗ.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L21.wav",
+      "speechSec": 2.821,
+      "slotSec": 2.921,
+      "startSec": 67.312,
+      "endSec": 70.233
+    },
+    {
+      "id": "L22",
+      "spk": "bo",
+      "pad": 0.1,
+      "text": "Tìm thấy rồi! Lần sau con sẽ hỏi trước khi giận.",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L22.wav",
+      "speechSec": 3.062,
+      "slotSec": 3.162,
+      "startSec": 70.233,
+      "endSec": 73.395
+    },
+    {
+      "id": "L23",
+      "spk": "nhi",
+      "pad": 0.1,
+      "text": "Thị trấn yên rồi. Sinh nhật năm tuổi đúng là bay bổng ghê!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L23.wav",
+      "speechSec": 3.719,
+      "slotSec": 3.819,
+      "startSec": 73.395,
+      "endSec": 77.214
+    },
+    {
+      "id": "L24",
+      "spk": "mayor",
+      "pad": 0.4,
+      "text": "Ai ăn mất chữ chúc mừng trên bánh? Chắc là trọng lực!",
+      "wav": "/data/user/0/ai.antigem/files/home/projects/blocky-shorts-studio/ep07_thi_tran_trong_luc/voices/L24.wav",
+      "speechSec": 3.494,
+      "slotSec": 3.894,
+      "startSec": 77.214,
+      "endSec": 81.108
+    }
+  ]
+}

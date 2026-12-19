@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>RobloxStudio — CapCut WebGL Timeline</title>
+<style>
+  :root {
+    --bg: #0b0f19; --panel: #131926; --panel2: #1c2436; --border: #2a344b;
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #facc15; --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
+  }
+  body.canvas-only { justify-content: center; align-items: center; background: #0f172a; }
+  body.canvas-only header, body.canvas-only .inspector, body.canvas-only .timeline-dock { display: none !important; }
+  body.canvas-only #stage-wrap { width: 360px; height: 640px; }
+
+  header {
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .pill { background: rgba(250,204,21,0.16); color: var(--accent); border: 1px solid rgba(250,204,21,0.45); font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, input { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; font-size: 12px; padding: 5px 9px; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: var(--cyan); }
+  .btn-gold { background: var(--accent); color: #090d16; border-color: var(--accent); }
+  .btn-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); border-color: rgba(34,211,238,0.45); }
+
+  .workspace { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 12px; align-items: flex-start; justify-content: center; flex: 1; }
+  #stage-wrap { position: relative; width: 292px; height: 520px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.6); border: 2px solid var(--border); flex-shrink: 0; }
+  #stage-wrap canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+
+  .inspector { flex: 1; min-width: 260px; max-width: 440px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  .insp-title { font-weight: 800; color: var(--cyan); font-size: 13px; display: flex; justify-content: space-between; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 8px; color: var(--muted); }
+  .kv b { color: var(--text); font-weight: 600; }
+  .nudge-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 4px; border-top: 1px solid var(--border); }
+  .nudge-row label { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+  .nudge-row input { width: 58px; padding: 3px 5px; text-align: center; }
+
+  .timeline-dock { background: var(--panel); border-top: 1px solid var(--border); padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .scrubber-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  #scrubber { flex: 1; accent-color: var(--accent); padding: 0; }
+  .tracks { display: flex; flex-direction: column; gap: 5px; overflow-x: auto; }
+  .track { display: flex; align-items: center; gap: 8px; }
+  .track-lbl { width: 58px; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; flex-shrink: 0; }
+  .track-lane { position: relative; flex: 1; height: 28px; background: #0d121d; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; min-width: 300px; }
+  .block {
+    position: absolute; top: 2px; bottom: 2px; border-radius: 4px; font-size: 11px; font-weight: 700;
+    color: #fff; display: flex; align-items: center; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    cursor: pointer; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .block.active { outline: 2px solid #facc15; z-index: 2; }
+  .block-sub { background: #334155; font-size: 10px; color: #e2e8f0; }
+  .block-bgm { background: linear-gradient(90deg, #065f46, #047857); left: 0; right: 0; }
+  .sfx-dot { position: absolute; top: 4px; bottom: 4px; width: 4px; background: #f97316; border-radius: 2px; }
+  .playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #facc15; pointer-events: none; z-index: 5; }
+
+  /* ===== Android portrait (full studio, 9:16 stage on top) ===== */
+  @media (max-width: 700px) {
+    header { padding: 6px 8px; gap: 6px; }
+    .brand { font-size: 13px; flex-wrap: wrap; }
+    .controls { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+    .controls button { flex: 1 1 auto; min-height: 38px; padding: 8px 8px; font-size: 12px; }
+    .workspace { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 6px; }
+    #stage-wrap { width: min(96vw, 430px); height: auto; aspect-ratio: 9 / 16; }
+    body.canvas-only #stage-wrap { width: min(96vw, 430px); height: auto; aspect-ratio: 9 / 16; }
+    .inspector { flex: none; width: min(96vw, 560px); min-width: 0; }
+    .timeline-dock { padding: 8px; }
+    .scrubber-bar { gap: 8px; }
+    #scrubber { min-width: 120px; height: 28px; }
+    .track-lbl { width: 46px; font-size: 9px; }
+    .track-lane { min-width: 540px; height: 34px; }
+    .block { font-size: 11px; }
+  }
+
+  /* Same portrait layout, force-enabled with ?portrait=1 (for desktop checking) */
+  body.portrait header { padding: 6px 8px; gap: 6px; }
+  body.portrait .controls { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+  body.portrait .controls button { flex: 1 1 auto; min-height: 38px; padding: 8px; font-size: 12px; }
+  body.portrait .workspace { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 8px; padding: 8px 6px; }
+  body.portrait #stage-wrap { width: min(94vw, 900px); height: auto; aspect-ratio: 9 / 16; }
+  body.portrait.canvas-only #stage-wrap { width: min(94vw, 900px); height: auto; aspect-ratio: 9 / 16; }
+  body.portrait .inspector { flex: none; width: min(94vw, 900px); max-width: 900px; min-width: 0; }
+  body.portrait .track-lbl { width: 46px; font-size: 9px; }
+  body.portrait .track-lane { min-width: 540px; height: 34px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>🎬 RobloxStudio CapCut</span>
+    <span class="pill" id="status-pill">Đang tải...</span>
+  </div>
+  <div class="controls">
+    <button id="btn-prev-clip" title="Về đầu clip trước">⏮ Clip</button>
+    <button id="btn-prev-f" title="Lùi 1 khung hình">◀ -1f</button>
+    <button id="btn-play" class="btn-gold">▶ Phát</button>
+    <button id="btn-next-f" title="Tiến 1 khung hình">+1f ▶</button>
+    <button id="btn-next-clip" title="Sang đầu clip kế">Clip ⏭</button>
+    <button id="btn-snap-frame" title="Lưu ảnh Preview khung hình này">📸 Chụp Frame</button>
+    <button id="btn-render-clip" class="btn-cyan" title="Render lại riêng đoạn clip đang chọn">⚡ Render Clip này</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <div id="stage-wrap">
+    <canvas id="gl" width="720" height="1280"></canvas>
+    <canvas id="hud" width="720" height="1280"></canvas>
+  </div>
+
+  <div class="inspector">
+    <div class="insp-title">
+      <span id="insp-clip-title">Clip C01</span>
+      <span id="insp-frame-info">Frame 00000 / 00000</span>
+    </div>
+    <div class="kv">
+      <span>File sửa nhanh</span><b id="insp-file">scenes/C01_hook.js</b>
+      <span>Câu / Dòng</span><b id="insp-line">L01 (0.00s)</b>
+      <span>Góc máy Cam</span><b id="insp-cam">[0, 0, 0] → [0, 0, 0]</b>
+      <span>Diễn viên</span><b id="insp-actors">-</b>
+      <span>Môi trường / HUD</span><b id="insp-env">day | -</b>
+    </div>
+    <div class="nudge-row">
+      <span style="font-weight:700;color:var(--accent);">Thử dời Camera (Preview):</span>
+      <label>dX <input id="cam-dx" type="number" step="0.2" value="0" /></label>
+      <label>dY <input id="cam-dy" type="number" step="0.2" value="0" /></label>
+      <label>dZ <input id="cam-dz" type="number" step="0.2" value="0" /></label>
+      <button id="btn-cam-reset">Reset 0</button>
+    </div>
+    <div style="color:var(--muted);line-height:1.45;">
+      💡 Muốn sửa cảnh nào chỉ cần kéo thanh timeline tới đúng khung hình đó, xem <b>File sửa nhanh</b> (`scenes/Cxx.js`), sửa code rồi chạy lại <b>Render Clip này</b> và ghép nhanh bằng <code style="color:var(--cyan);">encode_final.py --clip Cxx</code>.
+    </div>
+  </div>
+</div>
+
+<div class="timeline-dock">
+  <div class="scrubber-bar">
+    <b id="time-readout">0.00s / 0.00s</b>
+    <input id="scrubber" type="range" min="0" max="100" value="0" />
+    <span style="color:var(--muted);">30 fps</span>
+  </div>
+  <div class="tracks">
+    <div class="track"><div class="track-lbl">Clips 3D</div><div class="track-lane" id="lane-clips"></div></div>
+    <div class="track"><div class="track-lbl">Cảnh/Shot</div><div class="track-lane" id="lane-shots"></div></div>
+    <div class="track"><div class="track-lbl">Phụ đề</div><div class="track-lane" id="lane-subs"></div></div>
+    <div class="track"><div class="track-lbl">Piano+SFX</div><div class="track-lane" id="lane-audio"></div></div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from "./vendor/three.module.min.js";
+import { buildFullWorld } from "./world.js";
+import { WORLD_SPEC, buildClipsTimeline, chunkSubtitles, createCast } from "./episode_director.js";
+import { drawHUD } from "./hud_overlay.js";
+
+if (new URLSearchParams(location.search).get("canvasOnly") === "1") {
+  document.body.classList.add("canvas-only");
+}
+
+const uaMobile = /Android|webOS|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+const portraitPhone = uaMobile && matchMedia("(orientation: portrait)").matches;
+if (new URLSearchParams(location.search).has("portrait") || matchMedia("(max-width: 700px)").matches || portraitPhone) document.body.classList.add("portrait");
+
+const FPS = 30;
+const W = 720, H = 1280;
+const glCanvas = document.getElementById("gl");
+const hudCanvas = document.getElementById("hud");
+const hudCtx = hudCanvas.getContext("2d");
+
+const outCanvas = document.createElement("canvas");
+outCanvas.width = W;
+outCanvas.height = H;
+const outCtx = outCanvas.getContext("2d");
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: glCanvas,
+  antialias: true,
+  preserveDrawingBuffer: true,
+  powerPreference: "high-performance",
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 180);
+
+const world = buildFullWorld(scene, WORLD_SPEC || {});
+let cast = {};
+let manifest = null;
+let clips = [];
+let shots = [];
+let subtitleChunks = [];
+let sfxCues = [];
+let curFrame = 0;
+let totalFrames = 1;
+let playing = false;
+let rafId = null;
+let camOffset = [0, 0, 0];
+
+function buildSubChunks(man) {
+  const out = [];
+  for (const ln of man.lines) {
+    const chunks = chunkSubtitles(ln.text);
+    const totalChars = chunks.reduce((a, b) => a + b.length, 0) || 1;
+    let cur = ln.startSec;
+    for (let i = 0; i < chunks.length; i++) {
+      const ch = chunks[i];
+      const dur = ln.speechSec * (ch.length / totalChars);
+      out.push({
+        start: cur,
+        end: i === chunks.length - 1 ? ln.startSec + ln.speechSec + 0.08 : cur + dur,
+        text: ch,
+        spk: ln.spk,
+        lineId: ln.id,
+      });
+      cur += dur;
+    }
+  }
+  return out;
+}
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 2);
+
+function renderAtTime(tSec, applyCamOffset = false) {
+  if (!shots.length) return null;
+  const shot = shots.find((s) => tSec >= s.startSec && tSec < s.endSec) || shots[shots.length - 1];
+  const dur = Math.max(0.01, shot.endSec - shot.startSec);
+  const u = Math.max(0, Math.min(1, (tSec - shot.startSec) / dur));
+  const eu = easeOut(u);
+
+  world.setMode(shot.mode || "day");
+  world.recruitSign.visible = !!shot.recruitSign || !!shot.poster;
+  world.tacticBoard.visible = !!shot.tacticBoard || !!shot.chalkboard;
+  if (typeof shot.onFrame === "function") shot.onFrame(cast, world, u, tSec);
+
+  const cx = lerp(shot.cam0[0], shot.cam1[0], eu) + (applyCamOffset ? camOffset[0] : 0);
+  const cy = lerp(shot.cam0[1], shot.cam1[1], eu) + (applyCamOffset ? camOffset[1] : 0);
+  const cz = lerp(shot.cam0[2], shot.cam1[2], eu) + (applyCamOffset ? camOffset[2] : 0);
+  camera.position.set(cx, cy, cz);
+
+  const tx = lerp(shot.ta0[0], shot.ta1[0], eu);
+  const ty = lerp(shot.ta0[1], shot.ta1[1], eu);
+  const tz = lerp(shot.ta0[2], shot.ta1[2], eu);
+  camera.lookAt(tx, ty, tz);
+
+  if (shot.ballFn) {
+    const bp = shot.ballFn(u);
+    world.ball.visible = true; world.ball.position.set(bp[0], bp[1], bp[2]); world.ball.rotation.x += 0.2;
+  } else if (shot.ball) {
+    world.ball.visible = true; world.ball.position.set(shot.ball[0], shot.ball[1], shot.ball[2]);
+  } else {
+    world.ball.visible = false;
+  }
+
+  for (const ch of Object.values(cast)) ch.visible = false;
+
+  const sub = subtitleChunks.find((s) => tSec >= s.start && tSec < s.end);
+  const isSpeaking = tSec <= shot.speechEnd && !!sub;
+  const mouthAmt = isSpeaking ? 0.35 + 0.65 * Math.abs(Math.sin(tSec * 22)) : 0;
+  const blink = (Math.floor(tSec * 1.4) % 5 === 0) && (tSec % 0.72 < 0.08);
+
+  for (const a of shot.actors || []) {
+    const obj = cast[a.id];
+    if (!obj) continue;
+    obj.visible = true;
+    obj.position.set(
+      a.pos1 ? lerp(a.pos[0], a.pos1[0], u) : a.pos[0],
+      a.pos1 ? lerp(a.pos[1], a.pos1[1], u) : a.pos[1],
+      a.pos1 ? lerp(a.pos[2], a.pos1[2], u) : a.pos[2]
+    );
+    obj.rotation.y = a.yaw ?? 0;
+
+    if (obj.userData.dog) {
+      obj.userData.dog.animate(tSec, !!a.talking && isSpeaking, !!a.nod);
+    } else if (obj.userData.wheels) {
+      if (a.spinWheels) for (const w of obj.userData.wheels) w.rotation.x -= 0.45;
+    } else if (obj.userData.rig) {
+      const spkMatch = shot.spk === a.id || !!a.talking;
+      obj.userData.rig.pose(a.pose || "idle", tSec);
+      obj.userData.rig.setProp(a.prop || null);
+      obj.userData.rig.setFace(a.expr || "smile", spkMatch ? mouthAmt : 0, blink, !!a.redFace);
+    }
+  }
+
+  renderer.render(scene, camera);
+
+  let flashAlpha = 0;
+  if (shot.flashAt !== undefined && u >= shot.flashAt) {
+    flashAlpha = Math.max(0, 1.0 - (u - shot.flashAt) * 3.2);
+  }
+
+  drawHUD(hudCtx, W, H, shot.hud || null, sub ? sub.text : "", tSec - shot.startSec, flashAlpha, {
+    progress01: manifest ? tSec / Math.max(0.1, manifest.totalSec) : undefined,
+    vignette: shot.vignette || 0,
+    cta: shot.cta || null,
+  });
+
+  return { shot, cx, cy, cz, tx, ty, tz };
+}
+
+function getActiveClip(frameIdx) {
+  return clips.find((c) => frameIdx >= c.frameStart && frameIdx < c.frameEnd) || clips[0];
+}
+
+function buildTimelineUI() {
+  const laneClips = document.getElementById("lane-clips");
+  const laneShots = document.getElementById("lane-shots");
+  const laneSubs = document.getElementById("lane-subs");
+  const laneAudio = document.getElementById("lane-audio");
+  laneClips.innerHTML = "";
+  laneShots.innerHTML = "";
+  laneSubs.innerHTML = "";
+  laneAudio.innerHTML = '<div class="block block-bgm">🎹 bgm_piano_loop.wav (xuyên suốt)</div>';
+
+  const dur = Math.max(0.1, manifest.totalSec);
+  for (const c of clips) {
+    const el = document.createElement("div");
+    el.className = "block";
+    el.dataset.clipId = c.id;
+    el.style.left = `${(c.frameStart / totalFrames) * 100}%`;
+    el.style.width = `${Math.max(2, (c.frameCount / totalFrames) * 100)}%`;
+    el.style.background = c.color || "#3b82f6";
+    el.textContent = `${c.id} (${c.frameCount}f)`;
+    el.onclick = () => window.STUDIO_SEEK_CLIP(c.id);
+    laneClips.appendChild(el);
+  }
+  shots.forEach((sh, i) => {
+    const el = document.createElement("div");
+    el.className = "block block-sub";
+    el.style.background = "#1e293b";
+    el.style.left = `${(sh.startSec / dur) * 100}%`;
+    el.style.width = `${Math.max(1.2, ((sh.endSec - sh.startSec) / dur) * 100)}%`;
+    el.textContent = `S${String(i + 1).padStart(2, "0")}·${sh.lineId}`;
+    el.onclick = () => window.STUDIO_SEEK_FRAME(Math.round(sh.startSec * FPS));
+    laneShots.appendChild(el);
+  });
+  for (const s of subtitleChunks) {
+    const el = document.createElement("div");
+    el.className = "block block-sub";
+    el.style.left = `${(s.start / dur) * 100}%`;
+    el.style.width = `${Math.max(1, ((s.end - s.start) / dur) * 100)}%`;
+    el.textContent = s.text;
+    el.onclick = () => window.STUDIO_SEEK_FRAME(Math.round(s.start * FPS));
+    laneSubs.appendChild(el);
+  }
+  for (const lane of [laneClips, laneShots, laneSubs, laneAudio]) {
+    const ph = document.createElement("div");
+    ph.className = "playhead";
+    lane.appendChild(ph);
+  }
+  const lineMap = Object.fromEntries(manifest.lines.map((l) => [l.id, l]));
+  for (const ev of sfxCues) {
+    const ln = ev.id ? lineMap[ev.id] : null;
+    const at = ev.atSec !== undefined ? ev.atSec : ln ? ln.startSec + (ev.offset || 0) : -1;
+    if (at >= 0) {
+      const dot = document.createElement("div");
+      dot.className = "sfx-dot";
+      dot.title = `SFX: ${ev.sfx} @ ${at.toFixed(2)}s`;
+      dot.style.left = `${(at / dur) * 100}%`;
+      laneAudio.appendChild(dot);
+    }
+  }
+}
+
+function updateUI(frameIdx, info) {
+  const tSec = frameIdx / FPS;
+  const clip = getActiveClip(frameIdx);
+  document.getElementById("scrubber").max = Math.max(0, totalFrames - 1);
+  document.getElementById("scrubber").value = frameIdx;
+  document.getElementById("time-readout").textContent = `${tSec.toFixed(2)}s / ${manifest.totalSec.toFixed(2)}s`;
+  document.getElementById("insp-frame-info").textContent = `Frame ${String(frameIdx).padStart(5, "0")} / ${String(totalFrames).padStart(5, "0")}`;
+
+  if (clip) {
+    const localF = Math.max(0, frameIdx - clip.frameStart);
+    document.getElementById("insp-clip-title").textContent = `${clip.title} (${clip.id} · f${localF}/${clip.frameCount})`;
+    document.getElementById("insp-file").textContent = clip.sourceFile || `studio/scenes/${clip.id}_*.js`;
+    for (const b of document.querySelectorAll("#lane-clips .block")) {
+      b.classList.toggle("active", b.dataset.clipId === clip.id);
+    }
+  }
+  if (info && info.shot) {
+    document.getElementById("insp-line").textContent = `${info.shot.lineId} (${info.shot.spk})`;
+    document.getElementById("insp-cam").textContent =
+      `[${info.cx.toFixed(2)}, ${info.cy.toFixed(2)}, ${info.cz.toFixed(2)}] → [${info.tx.toFixed(2)}, ${info.ty.toFixed(2)}, ${info.tz.toFixed(2)}]`;
+    document.getElementById("insp-actors").textContent = (info.shot.actors || []).map((a) => `${a.id}(${a.expr || "smile"})`).join(", ") || "-";
+    document.getElementById("insp-env").textContent = `${info.shot.mode || "day"} | ${(info.shot.hud && info.shot.hud[0]?.text) || "-"}`;
+  }
+  const pct = `${(frameIdx / Math.max(1, totalFrames - 1)) * 100}%`;
+  for (const ph of document.querySelectorAll(".playhead")) ph.style.left = pct;
+}
+
+window.STUDIO_SEEK_FRAME = (frameIdx) => {
+  curFrame = Math.max(0, Math.min(totalFrames - 1, Math.round(frameIdx)));
+  const info = renderAtTime(curFrame / FPS, true);
+  updateUI(curFrame, info);
+  return { frame: curFrame, tSec: +(curFrame / FPS).toFixed(3), clipId: getActiveClip(curFrame)?.id };
+};
+
+window.STUDIO_SEEK_CLIP = (clipId) => {
+  const c = clips.find((x) => x.id === clipId);
+  if (!c) return null;
+  return window.STUDIO_SEEK_FRAME(c.frameStart);
+};
+
+window.STUDIO_GET_CLIPS = () => clips;
+
+window.STUDIO_INIT = async (force = false) => {
+  if (window.__studioInitPromise && !force) return window.__studioInitPromise;
+  window.__studioInitPromise = (async () => {
+    for (const ch of Object.values(cast)) scene.remove(ch);
+    cast = await createCast(scene);
+    const res = await fetch("../voices/voice_manifest.json");
+    if (res.ok) {
+      manifest = await res.json();
+    } else {
+      let linesData = [];
+      try { const lr = await fetch("../script_lines.json"); if (lr.ok) linesData = (await lr.json()).lines || []; } catch (_) {}
+      let t = 0;
+      manifest = {
+        totalSec: Math.max(3, linesData.length * 2.4),
+        lines: linesData.map((l) => { const s = t; t += 2.4; return { id: l.id, spk: l.spk, text: l.text, speechSec: 2.2, slotSec: 2.4, startSec: s, endSec: t }; }),
+      };
+    }
+    try {
+      const sr = await fetch("../sfx_cues.json");
+      if (sr.ok) { const sd = await sr.json(); sfxCues = Array.isArray(sd) ? sd : (sd.cues || []); }
+    } catch (_) {}
+
+    const built = buildClipsTimeline(manifest, FPS);
+    clips = built.clips;
+    shots = built.shots;
+    totalFrames = built.totalFrames;
+    subtitleChunks = buildSubChunks(manifest);
+
+    // Sync clip timeline metadata to server so encode_final.py knows exact clip boundaries!
+    try {
+      await fetch("/save-clips-manifest", {
+        method: "POST",
+        body: JSON.stringify({ fps: FPS, totalSec: manifest.totalSec, totalFrames, clips }),
+      });
+    } catch (_) {}
+
+    buildTimelineUI();
+    window.STUDIO_SEEK_FRAME(0);
+    document.getElementById("status-pill").textContent = `${clips.length} Clips • ${totalFrames} Frames`;
+
+    return {
+      totalSec: manifest.totalSec,
+      totalFrames,
+      clipCount: clips.length,
+      clips,
+      shotCount: shots.length,
+      lineCount: manifest.lines.length,
+      shotsSummary: shots.map((s, i) => ({
+        idx: i, clipId: s.clipId, lineId: s.lineId,
+        mid: +(0.5 * (s.startSec + s.endSec)).toFixed(3),
+        start: s.startSec, end: s.endSec,
+      })),
+    };
+  })();
+  return window.__studioInitPromise;
+};
+
+window.STUDIO_RENDER_FRAME = async (tSec, saveName, fmt = "image/jpeg", clipId = null) => {
+  renderAtTime(tSec, false);
+  outCtx.drawImage(glCanvas, 0, 0);
+  outCtx.drawImage(hudCanvas, 0, 0);
+  const durl = outCanvas.toDataURL(fmt, 0.94);
+  const q = clipId ? `&clip=${encodeURIComponent(clipId)}` : "";
+  const resp = await fetch(`/save-b64?name=${encodeURIComponent(saveName)}${q}`, { method: "POST", body: durl });
+  return resp.ok;
+};
+
+/**
+ * Surgical Clip Renderer: Render ONLY the frames belonging to one clip (`frames/<clipId>/f_00000.jpg..`).
+ */
+window.STUDIO_RENDER_CLIP = async (clipId, fps = FPS) => {
+  const c = clips.find((x) => x.id === clipId);
+  if (!c) throw new Error(`Unknown clipId: ${clipId}`);
+  window.__renderState = { running: true, mode: "clip", clipId, frame: 0, totalFrames: c.frameCount, done: false, err: null };
+  const st = await fetch(`/render-status?clip=${encodeURIComponent(clipId)}`).then((r) => r.json());
+  const startLocal = st.existingMax >= 0 && st.existingMax + 1 < c.frameCount ? st.existingMax + 1 : 0;
+  for (let lf = startLocal; lf < c.frameCount; lf++) {
+    if (!window.__renderState.running) break;
+    const globalFrame = c.frameStart + lf;
+    const name = `f_${String(lf).padStart(5, "0")}.jpg`;
+    await window.STUDIO_RENDER_FRAME(globalFrame / fps, name, "image/jpeg", clipId);
+    window.__renderState.frame = lf + 1;
+    if (lf % 10 === 9) {
+      document.title = `Clip ${clipId}: ${lf + 1}/${c.frameCount}`;
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  }
+  await fetch(`/render-done?clip=${encodeURIComponent(clipId)}`, { method: "POST", body: JSON.stringify({ clipId, frameCount: c.frameCount, fps }) });
+  window.__renderState.done = true;
+  window.__renderState.running = false;
+  return { clipId, frameCount: c.frameCount };
+};
+
+/**
+ * Render representative midpoint previews (`prev_001_C01.jpg`...) for EVERY micro-clip automatically.
+ */
+window.STUDIO_RENDER_ALL_PREVIEWS = async (fps = FPS) => {
+  const saved = [];
+  for (let i = 0; i < clips.length; i++) {
+    const c = clips[i];
+    const midFrame = c.frameStart + Math.floor(c.frameCount * 0.5);
+    const name = `prev_${String(i + 1).padStart(3, "0")}_${c.id}.jpg`;
+    await window.STUDIO_RENDER_FRAME(midFrame / fps, name, "image/jpeg");
+    saved.push({ idx: i + 1, clipId: c.id, frame: midFrame, name });
+  }
+  return { count: saved.length, saved };
+};
+
+/**
+ * Patch ONLY a range of local frames inside a specific clip (`frames/<clipId>/f_xxxxx.jpg`).
+ */
+window.STUDIO_RENDER_FRAMES_IN_CLIP = async (clipId, startLocalFrame, endLocalFrame, fps = FPS) => {
+  const c = clips.find((x) => x.id === clipId);
+  if (!c) throw new Error(`Unknown clipId: ${clipId}`);
+  const from = Math.max(0, startLocalFrame);
+  const to = Math.min(c.frameCount - 1, endLocalFrame);
+  for (let lf = from; lf <= to; lf++) {
+    await window.STUDIO_RENDER_FRAME((c.frameStart + lf) / fps, `f_${String(lf).padStart(5, "0")}.jpg`, "image/jpeg", clipId);
+  }
+  return { clipId, patchedFrom: from, patchedTo: to, count: Math.max(0, to - from + 1) };
+};
+
+window.STUDIO_RENDER_RANGE = async (startFrame, endFrame, fps = FPS) => {
+  for (let f = startFrame; f <= endFrame; f++) {
+    await window.STUDIO_RENDER_FRAME(f / fps, `f_${String(f).padStart(5, "0")}.jpg`, "image/jpeg");
+  }
+  return endFrame - startFrame + 1;
+};
+
+/**
+ * Render all clips sequentially into per-clip frame caches (`frames/<clipId>/`) for future CapCut surgical edits.
+ */
+window.STUDIO_START_FULL_RENDER = (fps = FPS) => {
+  window.__renderState = { running: true, mode: "full", clipId: null, frame: 0, totalFrames, fps, done: false, err: null };
+  (async () => {
+    try {
+      let doneSum = 0;
+      for (const c of clips) {
+        if (!window.__renderState.running) break;
+        const st = await fetch(`/render-status?clip=${encodeURIComponent(c.id)}`).then((r) => r.json());
+        if (st.done && st.count >= c.frameCount) {
+          doneSum += c.frameCount;
+          window.__renderState.frame = doneSum;
+          continue;
+        }
+        window.__renderState.clipId = c.id;
+        const startLocal = st.existingMax >= 0 ? st.existingMax + 1 : 0;
+        for (let lf = startLocal; lf < c.frameCount; lf++) {
+          if (!window.__renderState.running) break;
+          await window.STUDIO_RENDER_FRAME((c.frameStart + lf) / fps, `f_${String(lf).padStart(5, "0")}.jpg`, "image/jpeg", c.id);
+          window.__renderState.frame = doneSum + lf + 1;
+          if (lf % 10 === 9) {
+            document.title = `Rendering ${window.__renderState.frame}/${totalFrames} (${c.id})`;
+            await new Promise((r) => setTimeout(r, 0));
+          }
+        }
+        await fetch(`/render-done?clip=${encodeURIComponent(c.id)}`, { method: "POST", body: JSON.stringify({ clipId: c.id, frameCount: c.frameCount, fps }) });
+        doneSum += c.frameCount;
+      }
+      await fetch("/render-done", { method: "POST", body: JSON.stringify({ totalFrames, fps, clips: clips.map((c) => c.id) }) });
+      window.__renderState.done = true;
+      window.__renderState.running = false;
+    } catch (e) {
+      window.__renderState.err = String(e);
+      window.__renderState.running = false;
+    }
+  })();
+  return { totalFrames, fps, clips: clips.map((c) => c.id) };
+};
+
+// Interactive Studio Wireup
+document.getElementById("scrubber").oninput = (e) => { playing = false; window.STUDIO_SEEK_FRAME(Number(e.target.value)); };
+document.getElementById("btn-prev-f").onclick = () => { playing = false; window.STUDIO_SEEK_FRAME(curFrame - 1); };
+document.getElementById("btn-next-f").onclick = () => { playing = false; window.STUDIO_SEEK_FRAME(curFrame + 1); };
+document.getElementById("btn-prev-clip").onclick = () => {
+  playing = false;
+  const idx = clips.findIndex((c) => curFrame >= c.frameStart && curFrame < c.frameEnd);
+  window.STUDIO_SEEK_CLIP(clips[Math.max(0, idx - 1)].id);
+};
+document.getElementById("btn-next-clip").onclick = () => {
+  playing = false;
+  const idx = clips.findIndex((c) => curFrame >= c.frameStart && curFrame < c.frameEnd);
+  window.STUDIO_SEEK_CLIP(clips[Math.min(clips.length - 1, idx + 1)].id);
+};
+document.getElementById("btn-play").onclick = () => {
+  playing = !playing;
+  document.getElementById("btn-play").textContent = playing ? "⏸ Tạm dừng" : "▶ Phát";
+  let lastT = performance.now();
+  const step = (now) => {
+    if (!playing) return;
+    if (now - lastT >= 1000 / FPS) {
+      lastT = now;
+      window.STUDIO_SEEK_FRAME((curFrame + 1) % totalFrames);
+    }
+    rafId = requestAnimationFrame(step);
+  };
+  if (playing) rafId = requestAnimationFrame(step);
+};
+document.getElementById("btn-snap-frame").onclick = async () => {
+  const clip = getActiveClip(curFrame);
+  const name = `prev_snap_${clip ? clip.id + "_" : ""}f${String(curFrame).padStart(5, "0")}.jpg`;
+  const ok = await window.STUDIO_RENDER_FRAME(curFrame / FPS, name, "image/jpeg");
+  document.getElementById("status-pill").textContent = ok ? `Đã lưu ${name}` : "Lỗi lưu ảnh";
+};
+document.getElementById("btn-render-clip").onclick = async () => {
+  const c = getActiveClip(curFrame);
+  if (!c) return;
+  const pill = document.getElementById("status-pill");
+  pill.textContent = `Đang render ${c.id}...`;
+  await window.STUDIO_RENDER_CLIP(c.id, FPS);
+  pill.textContent = `Xong ${c.id} (${c.frameCount}f)!`;
+};
+for (const [id, idx] of [["cam-dx", 0], ["cam-dy", 1], ["cam-dz", 2]]) {
+  document.getElementById(id).oninput = (e) => {
+    camOffset[idx] = Number(e.target.value) || 0;
+    window.STUDIO_SEEK_FRAME(curFrame);
+  };
+}
+document.getElementById("btn-cam-reset").onclick = () => {
+  camOffset = [0, 0, 0];
+  for (const id of ["cam-dx", "cam-dy", "cam-dz"]) document.getElementById(id).value = "0";
+  window.STUDIO_SEEK_FRAME(curFrame);
+};
+
+// Auto-init cleanly when opened directly as an editor page!
+window.addEventListener("DOMContentLoaded", () => {
+  if (!window.__skipAutoInit) window.STUDIO_INIT().catch(console.error);
+});
+</script>
+</body>
+</html>

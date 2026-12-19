@@ -1,0 +1,30 @@
+{
+  "bgm": "bgm_piano_loop.wav",
+  "cues": [
+    { "id": "L01", "offset": 0.05, "sfx": "bell" },
+    { "id": "L02", "offset": 0.10, "sfx": "gasp" },
+    { "id": "L03", "offset": 0.05, "sfx": "riser" },
+    { "id": "L04", "offset": 0.05, "sfx": "boing" },
+    { "id": "L04", "offset": 0.55, "sfx": "slide_whistle_up" },
+    { "id": "L05", "offset": 0.05, "sfx": "whoosh" },
+    { "id": "L06", "offset": 0.10, "sfx": "ding" },
+    { "id": "L07", "offset": 0.05, "sfx": "squeak" },
+    { "id": "L08", "offset": 0.08, "sfx": "bonk" },
+    { "id": "L09", "offset": 0.05, "sfx": "whistle" },
+    { "id": "L10", "offset": 0.05, "sfx": "sad_trombone" },
+    { "id": "L11", "offset": 0.05, "sfx": "step" },
+    { "id": "L12", "offset": 0.10, "sfx": "whoosh" },
+    { "id": "L13", "offset": 0.05, "sfx": "magic" },
+    { "id": "L14", "offset": 0.10, "sfx": "confirm" },
+    { "id": "L15", "offset": 0.05, "sfx": "ding" },
+    { "id": "L16", "offset": 0.08, "sfx": "swell" },
+    { "id": "L17", "offset": 0.05, "sfx": "tick" },
+    { "id": "L18", "offset": 0.08, "sfx": "pop" },
+    { "id": "L19", "offset": 0.05, "sfx": "slide_whistle_down" },
+    { "id": "L20", "offset": 0.80, "sfx": "tada" },
+    { "id": "L21", "offset": 0.05, "sfx": "chime" },
+    { "id": "L22", "offset": 0.80, "sfx": "sparkle" },
+    { "id": "L23", "offset": 0.10, "sfx": "applause" },
+    { "id": "L24", "offset": 0.10, "sfx": "laugh" }
+  ]
+}

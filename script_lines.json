@@ -1,0 +1,37 @@
+{
+  "title": "Thị Trấn Trọng Lực — Bo Mất Phi Thuyền Đồ Chơi",
+  "voiceProfiles": {
+    "narrator": { "voice": "vi-VN-NamMinhNeural", "rate": "+17%", "pitch": "+0Hz" },
+    "bo": { "voice": "vi-VN-NamMinhNeural", "rate": "+12%", "pitch": "+13Hz" },
+    "nhi": { "voice": "vi-VN-HoaiMyNeural", "rate": "+8%", "pitch": "+2Hz" },
+    "baker": { "voice": "vi-VN-HoaiMyNeural", "rate": "+12%", "pitch": "+0Hz" },
+    "mailman": { "voice": "vi-VN-NamMinhNeural", "rate": "+10%", "pitch": "-4Hz" },
+    "mayor": { "voice": "vi-VN-NamMinhNeural", "rate": "+6%", "pitch": "-10Hz" }
+  },
+  "lines": [
+    { "id": "L01", "clip": "C01", "spk": "narrator", "pad": 0.10, "text": "Ở thị trấn Mây Mở, trẻ lên năm thường thức tỉnh một năng lực đặc biệt." },
+    { "id": "L02", "clip": "C01", "spk": "bo", "pad": 0.10, "text": "Phi thuyền xanh của con đâu rồi? Ai giấu mất nó vậy?" },
+    { "id": "L03", "clip": "C02", "spk": "narrator", "pad": 0.10, "text": "Bo vừa tròn năm tuổi, và cơn giận làm cả quảng trường rung lên." },
+    { "id": "L04", "clip": "C02", "spk": "bo", "pad": 0.12, "text": "Trả đồ chơi đây! Hừ! Sao chân con dính lên trời rồi?" },
+    { "id": "L05", "clip": "C03", "spk": "baker", "pad": 0.10, "text": "Cứu cái bánh! Nó đang bay khỏi cuộc thi làm bánh!" },
+    { "id": "L06", "clip": "C03", "spk": "mailman", "pad": 0.12, "text": "Thư khẩn đây! Tôi giao thư tận mái nhà luôn nhé!" },
+    { "id": "L07", "clip": "C04", "spk": "narrator", "pad": 0.10, "text": "Trọng lực bật tắt liên hồi; đàn vịt lạch bạch ngang trời." },
+    { "id": "L08", "clip": "C04", "spk": "mayor", "pad": 0.10, "text": "Ai đội cái chậu lên đầu tôi? À, đó là mũ bảo hộ!" },
+    { "id": "L09", "clip": "C05", "spk": "nhi", "pad": 0.10, "text": "Bo, đừng vùng vẫy! Càng tức, mọi thứ càng bay cao!" },
+    { "id": "L10", "clip": "C05", "spk": "bo", "pad": 0.10, "text": "Nhưng con tìm mãi không thấy phi thuyền của con!" },
+    { "id": "L11", "clip": "C06", "spk": "nhi", "pad": 0.10, "text": "Tớ bò theo dây đèn tới đây nè. Mình cùng tìm nhé!" },
+    { "id": "L12", "clip": "C06", "spk": "narrator", "pad": 0.10, "text": "Nhi bò qua bảng hiệu như sàn nhà, né một chiếc bánh vòng bay." },
+    { "id": "L13", "clip": "C07", "spk": "nhi", "pad": 0.10, "text": "Hít vào như ngửi bánh. Thở ra như thổi nến sinh nhật." },
+    { "id": "L14", "clip": "C07", "spk": "bo", "pad": 0.10, "text": "Hít bánh, thổi nến... ơ, con hết muốn hét rồi!" },
+    { "id": "L15", "clip": "C08", "spk": "narrator", "pad": 0.10, "text": "Thị trấn chậm lại; hai bạn nhìn thấy chiếc phi thuyền trên tháp chuông." },
+    { "id": "L16", "clip": "C08", "spk": "bo", "pad": 0.10, "text": "Nó mắc trên kia! Con sẽ đưa từng thứ xuống thật nhẹ." },
+    { "id": "L17", "clip": "C09", "spk": "nhi", "pad": 0.10, "text": "Đầu tiên là quảng trường. Rồi xe, vịt, bánh và bác đưa thư!" },
+    { "id": "L18", "clip": "C09", "spk": "mailman", "pad": 0.10, "text": "Tôi ổn! Chỉ cần ai nhận giúp lá thư này trên mái thôi!" },
+    { "id": "L19", "clip": "C10", "spk": "bo", "pad": 0.10, "text": "Xuống từ từ nào... bánh xuống trước, bác đưa thư kế tiếp!" },
+    { "id": "L20", "clip": "C10", "spk": "baker", "pad": 0.10, "text": "Bánh nguyên vẹn! Chỉ có thị trưởng hơi phủ kem thôi!" },
+    { "id": "L21", "clip": "C11", "spk": "narrator", "pad": 0.10, "text": "Bo bình tĩnh kéo phi thuyền khỏi tháp và hạ mọi thứ về đúng chỗ." },
+    { "id": "L22", "clip": "C11", "spk": "bo", "pad": 0.10, "text": "Tìm thấy rồi! Lần sau con sẽ hỏi trước khi giận." },
+    { "id": "L23", "clip": "C12", "spk": "nhi", "pad": 0.10, "text": "Thị trấn yên rồi. Sinh nhật năm tuổi đúng là bay bổng ghê!" },
+    { "id": "L24", "clip": "C12", "spk": "mayor", "pad": 0.40, "text": "Ai ăn mất chữ chúc mừng trên bánh? Chắc là trọng lực!" }
+  ]
+}

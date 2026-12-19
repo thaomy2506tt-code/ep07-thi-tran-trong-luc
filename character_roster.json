@@ -1,0 +1,373 @@
+{
+  "version": "2.0",
+  "note": "Kho 40 nhân vật chuẩn Roblox R6 dùng chung cho tất cả tập phim.",
+  "characters": [
+    {
+      "id": "hero_nam",
+      "name": "Minh (Main Nam)",
+      "gender": "Nam",
+      "role": "Nhân vật chính",
+      "theme3d": "gamer",
+      "shirt": "#7c3aed",
+      "pants": "#1e293b",
+      "face": "excited"
+    },
+    {
+      "id": "hero_nu",
+      "name": "Linh (Main Nữ)",
+      "gender": "Nữ",
+      "role": "Nhân vật chính",
+      "theme3d": "student_girl",
+      "shirt": "#ec4899",
+      "pants": "#1e293b",
+      "face": "happy"
+    },
+    {
+      "id": "ban_bacon",
+      "name": "Tí Bacon",
+      "gender": "Nam",
+      "role": "Bạn thân láu cá",
+      "theme3d": "bacon",
+      "shirt": "#ef4444",
+      "pants": "#1e293b",
+      "face": "smug"
+    },
+    {
+      "id": "ban_mot_sach",
+      "name": "Khoa Mọt Sách",
+      "gender": "Nam",
+      "role": "Bạn thân thông minh",
+      "theme3d": "nerd",
+      "face": "thinking"
+    },
+    {
+      "id": "ban_ca_tinh",
+      "name": "Huy Skater",
+      "gender": "Nam",
+      "role": "Bạn thân năng động",
+      "theme3d": "skater",
+      "face": "grin"
+    },
+    {
+      "id": "ban_nu_idol",
+      "name": "Vy Idol",
+      "gender": "Nữ",
+      "role": "Bạn thân xinh đẹp",
+      "theme3d": "idol",
+      "face": "star_eyes"
+    },
+    {
+      "id": "ong_noi",
+      "name": "Ông Nội",
+      "gender": "Nam",
+      "role": "Ông",
+      "theme3d": "grandpa",
+      "face": "chill"
+    },
+    {
+      "id": "ba_noi",
+      "name": "Bà Nội",
+      "gender": "Nữ",
+      "role": "Bà",
+      "theme3d": "grandma",
+      "face": "smile"
+    },
+    {
+      "id": "ba",
+      "name": "Ba (Bố)",
+      "gender": "Nam",
+      "role": "Ba",
+      "theme3d": "office_worker",
+      "face": "determined"
+    },
+    {
+      "id": "me",
+      "name": "Mẹ",
+      "gender": "Nữ",
+      "role": "Mẹ",
+      "theme3d": "qipao_lady",
+      "face": "happy"
+    },
+    {
+      "id": "anh_trai",
+      "name": "Anh Hai",
+      "gender": "Nam",
+      "role": "Anh trai",
+      "theme3d": "tracksuit",
+      "face": "smirk"
+    },
+    {
+      "id": "em_gai",
+      "name": "Bé Na",
+      "gender": "Nữ",
+      "role": "Em gái",
+      "theme3d": "bunny_kid",
+      "face": "excited"
+    },
+    {
+      "id": "hang_xom_nam",
+      "name": "Chú Bảy",
+      "gender": "Nam",
+      "role": "Hàng xóm",
+      "theme3d": "farmer",
+      "face": "happy"
+    },
+    {
+      "id": "hang_xom_nu",
+      "name": "Cô Tư",
+      "gender": "Nữ",
+      "role": "Hàng xóm / Thu ngân",
+      "theme3d": "nurse",
+      "face": "smile"
+    },
+    {
+      "id": "thi_truong",
+      "name": "Ngài Thị Trưởng",
+      "gender": "Nam",
+      "role": "Thị trưởng",
+      "theme3d": "ceo",
+      "face": "smug"
+    },
+    {
+      "id": "canh_sat",
+      "name": "Cảnh Sát / Trọng Tài",
+      "gender": "Nam",
+      "role": "Cảnh sát",
+      "theme3d": "police_officer",
+      "face": "deadpan"
+    },
+    {
+      "id": "quai_vat_dem",
+      "name": "Quái Vật Ban Đêm",
+      "gender": "Nam",
+      "role": "Sự kiện đêm",
+      "theme3d": "devil",
+      "back": "bat_wings",
+      "face": "evil"
+    },
+    {
+      "id": "thien_than_bay",
+      "name": "Chiến Binh Cánh Bay",
+      "gender": "Nữ",
+      "role": "Kỹ năng bay",
+      "theme3d": "angel",
+      "back": "angel_wings",
+      "face": "star_eyes"
+    },
+    {
+      "id": "phap_su_thoi_gian",
+      "name": "Pháp Sư Thời Gian",
+      "gender": "Nam",
+      "role": "Kỹ năng ngưng thời gian",
+      "theme3d": "wizard",
+      "back": "cape",
+      "face": "thinking"
+    },
+    {
+      "id": "tuong_vang",
+      "name": "Ngài Tượng Vàng",
+      "gender": "Nam",
+      "role": "Boss Thử Thách",
+      "theme3d": "base-gray",
+      "face": "rage",
+      "colors": {
+        "shirt": "#eab308",
+        "pants": "#ca8a04",
+        "skin": "#facc15"
+      }
+    },
+    {
+      "id": "bac_si",
+      "name": "Bác Sĩ",
+      "gender": "Nam",
+      "role": "Nghề nghiệp",
+      "theme3d": "doctor",
+      "face": "smile"
+    },
+    {
+      "id": "linh_cuu_hoa",
+      "name": "Lính Cứu Hỏa",
+      "gender": "Nam",
+      "role": "Nghề nghiệp",
+      "theme3d": "firefighter",
+      "face": "determined"
+    },
+    {
+      "id": "shipper",
+      "name": "Anh Shipper",
+      "gender": "Nam",
+      "role": "Giao hàng",
+      "theme3d": "delivery_rider",
+      "face": "nervous"
+    },
+    {
+      "id": "dau_bep",
+      "name": "Đầu Bếp Trưởng",
+      "gender": "Nam",
+      "role": "Nhà hàng",
+      "theme3d": "chef_pro",
+      "face": "grin"
+    },
+    {
+      "id": "nha_khoa_hoc",
+      "name": "Nhà Khoa Học",
+      "gender": "Nam",
+      "role": "Phát minh",
+      "theme3d": "scientist",
+      "face": "shocked"
+    },
+    {
+      "id": "chu_tich",
+      "name": "Chủ Tịch Giả Nghèo",
+      "gender": "Nam",
+      "role": "Tổng tài",
+      "theme3d": "office_worker",
+      "face": "smirk"
+    },
+    {
+      "id": "nam_sinh",
+      "name": "Nam Sinh",
+      "gender": "Nam",
+      "role": "Học đường",
+      "theme3d": "student_boy",
+      "face": "happy"
+    },
+    {
+      "id": "thu_khoa",
+      "name": "Thủ Khoa",
+      "gender": "Nữ",
+      "role": "Tốt nghiệp",
+      "theme3d": "graduate",
+      "face": "proud"
+    },
+    {
+      "id": "cau_thu",
+      "name": "Cầu Thủ Bóng Rổ",
+      "gender": "Nam",
+      "role": "Thể thao",
+      "theme3d": "baller",
+      "face": "excited"
+    },
+    {
+      "id": "ao_phao",
+      "name": "Cô Nàng Mùa Đông",
+      "gender": "Nữ",
+      "role": "Thời trang",
+      "theme3d": "puffer",
+      "face": "happy"
+    },
+    {
+      "id": "be_meo",
+      "name": "Bé Mèo",
+      "gender": "Nữ",
+      "role": "Em nhỏ / Bạn",
+      "theme3d": "cat_kid",
+      "face": "smile"
+    },
+    {
+      "id": "mc_gameshow",
+      "name": "MC Game Show",
+      "gender": "Nam",
+      "role": "MC MrBeast",
+      "theme3d": "party",
+      "face": "excited"
+    },
+    {
+      "id": "linh_canh_do",
+      "name": "Lính Canh Đỏ",
+      "gender": "Nam",
+      "role": "Đấu trường",
+      "theme3d": "ninja",
+      "colors": {
+        "shirt": "#dc2626",
+        "pants": "#991b1b"
+      },
+      "face": "deadpan"
+    },
+    {
+      "id": "sieu_anh_hung",
+      "name": "Siêu Anh Hùng",
+      "gender": "Nam",
+      "role": "Kỹ năng bay",
+      "theme3d": "superhero",
+      "back": "cape",
+      "face": "determined"
+    },
+    {
+      "id": "trum_phan_dien",
+      "name": "Trùm Phản Diện",
+      "gender": "Nam",
+      "role": "Phản diện",
+      "theme3d": "villain",
+      "back": "cape",
+      "face": "evil"
+    },
+    {
+      "id": "robot_ai",
+      "name": "Robot AI",
+      "gender": "Khác",
+      "role": "Công nghệ",
+      "theme3d": "robot",
+      "face": "surprised"
+    },
+    {
+      "id": "nguoi_ngoai_hanh_tinh",
+      "name": "Người Ngoài Hành Tinh",
+      "gender": "Khác",
+      "role": "Sự kiện Sci-Fi",
+      "theme3d": "alien",
+      "face": "sus"
+    },
+    {
+      "id": "ma_ca_rong",
+      "name": "Ma Cà Rồng Đêm",
+      "gender": "Nam",
+      "role": "Quái vật đêm",
+      "theme3d": "vampire",
+      "back": "bat_wings",
+      "face": "evil"
+    },
+    {
+      "id": "bo_xuong",
+      "name": "Bộ Xương Kinh Dị",
+      "gender": "Khác",
+      "role": "Quái vật đêm",
+      "theme3d": "skeleton",
+      "face": "shocked"
+    },
+    {
+      "id": "phu_thuy_nu",
+      "name": "Nữ Phù Thủy",
+      "gender": "Nữ",
+      "role": "Phép thuật",
+      "theme3d": "witch",
+      "back": "cape",
+      "face": "evil"
+    }
+  ],
+  "event_skills": {
+    "mat_xuyen_thau": {
+      "desc": "Mắt Xuyên Thấu (X-Ray Eyes)",
+      "face": "star_eyes",
+      "vfx": "cyan_laser_scan + xray_outline"
+    },
+    "ngung_thoi_gian": {
+      "desc": "Nắm Bắt Thời Gian (Time Freeze)",
+      "face": "determined",
+      "back": "cape",
+      "vfx": "blue_clock_aura + grayscale_world"
+    },
+    "canh_biet_bay": {
+      "desc": "Có Cánh Biết Bay (Flight)",
+      "back": "angel_wings",
+      "alt_back": "fairy_wings",
+      "vfx": "feather_particles"
+    },
+    "quai_vat_ban_dem": {
+      "desc": "Quái Vật Ban Đêm",
+      "hat": "devil_horns",
+      "back": "bat_wings",
+      "vfx": "purple_fog + glowing_red_eyes"
+    }
+  }
+}
