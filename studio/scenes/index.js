@@ -21,7 +21,7 @@ import * as C12 from "./C12.js";
 export const SCENE_MODULES = [C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12];
 
 const CAST_IDS = new Set(["bo", "nhi", "baker", "mailman", "mayor", "toy_ship", "town_props", "duck1", "duck2", "duck3", "pot_hat", "donut"]);
-const PROPS = new Set([null, "paper", "book", "notebook", "baguette", "cloth_green", "camera", "phone", "sword"]);
+const PROPS = new Set([null, "paper", "book", "notebook", "baguette", "cloth_green", "camera", "phone", "sword", "teddy"]);
 const POSES = new Set(["idle", "walk", "run", "cheer", "raise_both", "wave_talk", "point_right", "hold_up", "chest_thump", "bend_down", "crawl", "sit", "hold_both_front", "head_tilt", "scared_shake", "fly", "super_hover", "fall_down", "punch", "kick"]);
 const EXPRS = new Set(["smile", "happy", "laugh", "excited", "cute", "proud", "grin", "cool", "smug", "wink", "shocked", "surprised", "surprised_o", "cry_sad", "yawn", "determined", "sus", "deadpan", "thinking", "nervous", "evil", "rage", "star_eyes"]);
 const MODES = new Set(["day", "sunset", "night", "storm", "indoor_sewing", "indoor_grandma"]);

@@ -20,11 +20,11 @@ export const WORLD_SPEC = {
 };
 
 const castSpecs = {
-  bo: { fromRoster: "bunny_kid", shirt: "#0ea5e9", pants: "#1e3a8a", hairStyle: "spiky_black", hairColor: "#292524", hat: "none", emblem: "star", emblemColor: "#fde047", face: "cute", scale: 0.66 },
-  nhi: { fromRoster: "hero_nu", shirt: "#f472b6", pants: "#7c2d12", hairStyle: "ponytail", hairColor: "#3f1d38", hat: "none", collar: "sailor", face: "smile", scale: 0.9 },
-  baker: { shirt: "#fef3c7", pants: "#78350f", skin: "#f3cba6", hairStyle: "bob", hairColor: "#7c2d12", hat: "straw_hat", face: "happy" },
-  mailman: { shirt: "#2563eb", pants: "#1e293b", skin: "#d9a77b", hairStyle: "spiky_black", hairColor: "#27272a", hat: "cap_navy", hatColor: "#1d4ed8", face: "smile" },
-  mayor: { shirt: "#7c3aed", pants: "#334155", skin: "#d9a77b", hairStyle: "bald", hat: "none", emblem: "star", emblemColor: "#fde047", face: "proud" }
+  bo: { fromRoster: "bunny_kid", shirt: "#0ea5e9", pants: "#1e3a8a", hairStyle: "messy_fringe", hairColor: "#292524", hat: "none", emblem: "star", emblemColor: "#fde047", collar: "hoodie", back: "backpack", backColor: "#f97316", freckles: true, blush: true, face: "cute", scale: 0.66 },
+  nhi: { fromRoster: "hero_nu", shirt: "#f472b6", pants: "#f3cba6", shoeColor: "#831843", hairStyle: "twin_tails", hairColor: "#3f1d38", hat: "bow", hatColor: "#f472b6", collar: "sailor", dress: true, dressColor: "#ec4899", blush: true, face: "smile", scale: 0.9 },
+  baker: { shirt: "#fef3c7", pants: "#78350f", skin: "#f3cba6", hairStyle: "bob", hairColor: "#7c2d12", hat: "straw_hat", freckles: true, face: "happy" },
+  mailman: { shirt: "#2563eb", pants: "#1e293b", skin: "#d9a77b", hairStyle: "spiky_black", hairColor: "#27272a", hat: "cap_navy", hatColor: "#1d4ed8", back: "backpack", backColor: "#1e40af", face: "smile" },
+  mayor: { shirt: "#7c3aed", pants: "#334155", skin: "#d9a77b", hairStyle: null, hat: "none", collar: "suit_tie", accentColor: "#facc15", mustache: true, face: "proud" }
 };
 
 function box(parent, size, color, pos, round = false) {

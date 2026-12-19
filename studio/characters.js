@@ -212,6 +212,31 @@ function buildHairMesh(style, colorHex) {
     cone.position.y = 0.34;
     cone.castShadow = true;
     grp.add(cone);
+  } else if (style === "messy_fringe") {
+    addCap(0.16, 0.24);
+    addBackShell(0.30, 0.08);
+    for (const [x, rz, len] of [[-0.24, 0.5, 0.24], [-0.12, 0.25, 0.30], [0, 0.05, 0.34], [0.12, -0.2, 0.28], [0.24, -0.45, 0.22]]) {
+      addConeLock(1.15, 0, rz, x, 0.30 - len * 0.25, 0.30, 0.085, len, 5);
+    }
+    addBox(0.09, 0.22, 0.20, -0.34, 0.08, 0.02);
+    addBox(0.09, 0.22, 0.20, 0.34, 0.08, 0.02);
+  } else if (style === "layered_long") {
+    addCap(0.16, 0.25);
+    addBackShell(0.80, -0.14);
+    addBox(0.11, 0.66, 0.22, -0.34, -0.06, 0.02);
+    addBox(0.11, 0.66, 0.22, 0.34, -0.06, 0.02);
+    for (const x of [-0.18, 0, 0.18]) addConeLock(1.2, 0, x * 1.4, x, 0.22, 0.31, 0.09, 0.26, 5);
+  } else if (style === "twin_tails") {
+    addCap(0.16, 0.24);
+    addBackShell(0.34, 0.06);
+    for (const x of [-0.17, 0, 0.17]) addConeLock(1.25, 0, x * 1.8, x, 0.24, 0.30, 0.085, 0.24, 5);
+    for (const sx of [-1, 1]) {
+      addConeLock(0.25, 0, -sx * 0.5, sx * 0.42, 0.02, -0.02, 0.13, 0.55, 6);
+      const tie = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), plasticMat("#f472b6"));
+      tie.position.set(sx * 0.36, 0.30, -0.02);
+      tie.castShadow = true;
+      grp.add(tie);
+    }
   } else {
     addCap(0.18, 0.24);
     addBackShell(0.32, 0.08);
@@ -296,6 +321,38 @@ function buildHatMesh(hat, hatColor) {
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), new THREE.MeshStandardMaterial({ color: hat === "alien_antennae" ? "#4ade80" : "#ef4444", emissive: hat === "alien_antennae" ? "#22c55e" : "#dc2626", emissiveIntensity: 0.5 }));
       bulb.position.set(sx, 0.58, 0); grp.add(bulb);
     }
+  } else if (hat === "bow") {
+    const bowMat = plasticMat(hatColor || "#f472b6", { roughness: 0.5 });
+    for (const sx of [-1, 1]) {
+      const loop = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 6), bowMat);
+      loop.position.set(sx * 0.17, 0.44, 0.08);
+      loop.rotation.set(0.3, 0, sx * (Math.PI / 2 + 0.45));
+      loop.scale.set(1, 1, 0.55);
+      loop.castShadow = true;
+      grp.add(loop);
+    }
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), bowMat);
+    knot.position.set(0, 0.44, 0.10);
+    grp.add(knot);
+  } else if (hat === "flower") {
+    const petalMat = plasticMat(hatColor || "#f9a8d4", { roughness: 0.55 });
+    const center = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), plasticMat("#fde047"));
+    center.position.set(0.24, 0.38, 0.14);
+    grp.add(center);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const petal = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), petalMat);
+      petal.scale.set(1, 1, 0.5);
+      petal.position.set(0.24 + Math.cos(a) * 0.13, 0.38 + Math.sin(a) * 0.13, 0.14);
+      grp.add(petal);
+    }
+  } else if (hat === "beanie_pom") {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), mat);
+    cap.position.y = 0.20;
+    grp.add(cap);
+    const pom = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), plasticMat("#f8fafc", { roughness: 0.8 }));
+    pom.position.y = 0.54;
+    grp.add(pom);
   }
   return grp;
 }
@@ -414,6 +471,18 @@ export function buildR6Character(cfg) {
     bodyPivot.add(buildBackItem(cfg.back, cfg.backColor));
   }
 
+  if (cfg.dress) {
+    const skirtMat = plasticMat(cfg.dressColor || shirtColor, { roughness: 0.5, side: THREE.DoubleSide });
+    const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.62, 0.55, 18, 1, true), skirtMat);
+    skirt.position.y = 0.18;
+    skirt.castShadow = true;
+    bodyPivot.add(skirt);
+    const hem = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.035, 8, 24), plasticMat("#ffffff", { roughness: 0.5 }));
+    hem.rotation.x = Math.PI / 2;
+    hem.position.y = -0.09;
+    bodyPivot.add(hem);
+  }
+
   const makeArm = (xOff) => {
     const pivot = new THREE.Group();
     pivot.position.set(xOff, 0.78, 0);
@@ -519,6 +588,19 @@ export function buildR6Character(cfg) {
   blade.position.y = 0.5; swordGrp.add(hilt, blade); swordGrp.rotation.x = 1.4;
   swordGrp.visible = false; armR.userData.handMount.add(swordGrp); props.sword = swordGrp;
 
+  const teddy = new THREE.Group();
+  const tedMat = plasticMat("#b07a45", { roughness: 0.85 });
+  const tedLight = plasticMat("#e8c39a", { roughness: 0.85 });
+  const tedBody = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), tedMat); tedBody.scale.set(1, 1.15, 0.8); tedBody.position.y = 0.02; teddy.add(tedBody);
+  const tedHead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), tedMat); tedHead.position.y = 0.27; teddy.add(tedHead);
+  const tedSnout = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), tedLight); tedSnout.scale.set(1.1, 0.7, 0.7); tedSnout.position.set(0, 0.24, 0.10); teddy.add(tedSnout);
+  for (const sx of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), tedMat); ear.position.set(sx * 0.09, 0.37, 0); teddy.add(ear);
+    const armT = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), tedMat); armT.scale.set(0.8, 1.4, 0.8); armT.position.set(sx * 0.16, 0.08, 0.02); armT.rotation.z = sx * 0.5; teddy.add(armT);
+  }
+  teddy.traverse((c) => { if (c.isMesh) c.castShadow = true; });
+  teddy.visible = false; armL.userData.handMount.add(teddy); props.teddy = teddy;
+
   const state = {
     expr: cfg.face || "smile",
     mouthOpen: 0,
@@ -587,13 +669,19 @@ export function buildR6Character(cfg) {
         legR.rotation.x = Math.max(0, k) * -0.95; legL.rotation.x = Math.max(0, -k) * -0.75;
         armL.rotation.set(-0.5, 0, 0.45); armR.rotation.set(-0.5, 0, -0.45);
       } else if (poseName === "crawl") {
-        bodyPivot.position.y = 0.42 + Math.abs(Math.sin(t * 8)) * 0.035;
-        bodyPivot.rotation.x = 1.25;
-        headPivot.rotation.x = -0.25;
-        armL.rotation.set(-0.25 + Math.sin(t * 8) * 0.18, 0, 0.3);
-        armR.rotation.set(-0.25 - Math.sin(t * 8) * 0.18, 0, -0.3);
-        legL.rotation.x = -0.75; legR.rotation.x = -0.75;
-        legL.position.y = 0.42; legR.position.y = 0.42;
+        // Human crawl on hands & knees: torso pitched ~50deg, head raised looking forward,
+        // arms alternate reaching to the ground, shins tucked back under the knees.
+        const p = Math.sin(t * 7);
+        bodyPivot.position.y = 0.58 + Math.abs(Math.sin(t * 7)) * 0.03;
+        bodyPivot.rotation.x = 0.92;
+        bodyPivot.rotation.z = p * 0.05;
+        headPivot.rotation.x = -0.72;
+        headPivot.rotation.y = p * 0.12;
+        armL.rotation.set(-0.55 + p * 0.45, 0, 0.18);
+        armR.rotation.set(-0.55 - p * 0.45, 0, -0.18);
+        legL.rotation.x = 1.15 + p * 0.12;
+        legR.rotation.x = 1.15 - p * 0.12;
+        legL.position.y = 0.58; legR.position.y = 0.58;
       } else if (poseName === "bend_down" || poseName === "pick_up") {
         bodyPivot.rotation.x = 0.75; headPivot.rotation.x = 0.25;
         armL.rotation.set(-0.9, 0, 0.15); armR.rotation.set(-0.9, 0, -0.15);
